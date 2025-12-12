@@ -15,6 +15,7 @@ export class Login {
     readonly programaVip: Locator
     readonly bonus: Locator
     readonly blackFriday: Locator
+    readonly natal: Locator
 
     constructor(page: Page) {
         this.page = page
@@ -28,6 +29,7 @@ export class Login {
         this.programaVip = this.page.getByText('Vantagens e bônus especiais')
         this.bonus = this.page.getByText('Comece com tudo e com saldo turbinado')
         this.blackFriday = this.page.getByText('🔥 Black Week HomeBroker 🔥', { exact: true })
+        this.natal = this.page.getByText('🎄​Natal Premiado HomeBroker', { exact: true })
     }
 
     async abrir() {
@@ -51,6 +53,11 @@ export class Login {
                 nome: 'Programa VIP',
                 verificador: this.programaVip,
                 botao: () => this.page.getByText('Não mostrar novamente', { exact: false }).first()
+            },
+            {
+                nome: 'Natal',
+                verificador: this.natal,
+                botao: () => this.page.locator('[data-slot="dialog-close"]').first()
             },
             {
                 nome: 'Black Friday',
