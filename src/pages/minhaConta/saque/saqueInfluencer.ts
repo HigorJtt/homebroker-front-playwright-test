@@ -59,6 +59,7 @@ export class SaqueInfluencerPage {
 
     async validarSaqueInfluencer(creds: CredenciaisLogin): Promise<void> {
         await this.abrirSaquePix(creds)
+        await this.page.waitForTimeout(5000)
         await this.assertVisible(
             this.imgPix,
             this.lblTituloPix

@@ -53,6 +53,7 @@ export class SaqueKhipuPage {
 
     async validarSaqueKhipu(creds: CredenciaisLogin): Promise<void> {
         await this.abrirSaqueKhipu(creds)
+        await this.page.waitForTimeout(5000)
         await this.assertVisible(
             this.imgCriptomoedas,
             this.lblTituloCriptomoedas,

@@ -90,6 +90,7 @@ export class DepositoOxxoPage {
         await expect(oxxo.getByText('Valor mínimo: MX$200.00')).toBeVisible()
 
         await this.lblTituloOxxo.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /*--- Mapeamento da tela de "Escolha o valor" ---*/

@@ -80,6 +80,7 @@ export class DepositoKhipuPage {
         )
 
         await this.lblTituloKhipu.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             'Escolha o valor',

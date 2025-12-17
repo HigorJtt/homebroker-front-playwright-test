@@ -53,6 +53,7 @@ export class SaquePsePage {
 
     async validarSaquePse(creds: CredenciaisLogin): Promise<void> {
         await this.abrirSaquePse(creds)
+        await this.page.waitForTimeout(5000)
         await this.assertVisible(
             this.imgCriptomoedas,
             this.lblTituloCriptomoedas,

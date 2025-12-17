@@ -81,6 +81,7 @@ export class DepositoPsePage {
         )
 
         await this.lblTituloPse.click()
+        await this.page.waitForTimeout(5000)
 
         await expect(this.lblEscolhaValorTitulo).toBeVisible({ timeout: 10000 })
 

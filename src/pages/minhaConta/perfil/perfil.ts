@@ -76,6 +76,7 @@ export class PerfilPage {
         await this.inpPlaceholderSobrenome.fill('Automatizado')
         await this.inpPlaceholderDataNascimento.fill('23022000')
         await this.page.getByRole('button', { name: 'Salvar' }).click()
+        await this.page.waitForTimeout(5000)
         await this.assertVisible('O CPF informado já está sendo usado por outro usuário')
     }
 
