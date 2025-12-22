@@ -41,6 +41,8 @@ export class IdiomaPage {
         const idiomas = ['PT Português', 'ES Español', 'EN English']
 
         await this.page.getByText('Alterar sua preferência de idioma').click()
+        await this.page.waitForTimeout(5000)
+
         await this.assertVisible('Alterar idioma', 'Português')
         await this.assertVisible(this.btnVoltar, this.btnSalvar)
         await this.selectIdioma.click()
@@ -53,6 +55,8 @@ export class IdiomaPage {
         await this.btnSalvar.click()
         await this.page.waitForTimeout(1000)
         await expect(this.alert.filter({ hasText: 'Seu idioma foi alterado com sucesso.' })).toBeVisible({ timeout: 10000 })
+        await this.page.waitForTimeout(2000)
+
         await this.assertVisible('Change language', 'English')
         await this.page.getByRole('combobox', { name: 'Select your language' }).click()
 

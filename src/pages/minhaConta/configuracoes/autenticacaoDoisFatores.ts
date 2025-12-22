@@ -36,6 +36,8 @@ export class AutenticacaoDoisFatoresPage {
         await this.abrirAutenticacaoDoisFatores(creds)
 
         await this.lblAutenticacaoDoisFatores.click()
+        await this.page.waitForTimeout(5000)
+
         await this.assertVisible(
             'Ativar autenticação de dois fatores (2FA)',
             'A autenticação de dois fatores (2FA) adiciona uma camada extra de segurança à sua conta, exigindo uma segunda etapa de verificação além da sua senha. Isso ajuda a proteger sua conta contra acessos não autorizados, mesmo que sua senha seja comprometida.',

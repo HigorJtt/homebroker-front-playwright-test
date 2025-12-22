@@ -30,7 +30,7 @@ export const usuariosProgramaVip: Record<string, CredenciaisLogin> = {
         senha: 'senha@123'
     },
     usuarioBlack: {
-        email: 'brenogrammeudo-5454@yopmail.com',
+        email: 'higorapp@gmail.com',
         senha: 'senha@123'
     }
 }

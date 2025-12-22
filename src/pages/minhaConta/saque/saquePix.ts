@@ -94,6 +94,7 @@ export class SaquePixPage {
         await valorInput.fill('10000')
         await expect(this.btnCancelar).toBeVisible()
         await this.btnRevisarSaque.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             'Revise sua solicitação',

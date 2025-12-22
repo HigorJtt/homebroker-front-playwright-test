@@ -116,6 +116,7 @@ export class SaqueSpeiPage {
         await expect(this.btnCancelar).toBeVisible()
 
         await this.btnRevisarSaque.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /* Mapeamento da modal de dados bancários */

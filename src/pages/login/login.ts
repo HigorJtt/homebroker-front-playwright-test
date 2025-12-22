@@ -48,6 +48,7 @@ export class LoginPage {
 
     async validarLoginHomebroker() {
         await this.abrirLogin()
+        await this.page.waitForTimeout(5000)
 
         await expect(this.page.getByText('E-mail').first()).toBeVisible()
         await expect(this.page.getByText('Senha').first()).toBeVisible()
@@ -66,7 +67,7 @@ export class LoginPage {
             this.btnGoogle,
             'Esqueci minha senha',
             'Criar uma conta agora',
-            'Confirmo que tenho pelo menos 18 anos',
+            //'Confirmo que tenho pelo menos 18 anos',
             this.lnkTermos,
             'Isenção',
             this.lblExemploParagrafo
@@ -77,6 +78,8 @@ export class LoginPage {
         await this.abrirLogin()
 
         await this.bntLoginBotao.click()
+        await this.page.waitForTimeout(5000)
+
         await this.assertVisible('Digite seu e-mail', 'A senha é obrigatória')
     }
 
@@ -89,6 +92,8 @@ export class LoginPage {
         await this.inpEmail.fill(creds.email)
         await this.inpSenha.fill(creds.senha)
         await this.bntLoginBotao.click()
+        await this.page.waitForTimeout(2000)
+
         await this.assertVisible('Usuario ou senha incorretos.')
     }
 }

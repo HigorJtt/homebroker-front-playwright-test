@@ -53,6 +53,7 @@ export class DepositoInfluencerPage {
 
     async validarDeposito(creds: CredenciaisLogin): Promise<void> {
         await this.abrirDeposito(creds)
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /*--- Mapeamento da tela de "Selecione o tipo de depósito" ---*/
@@ -68,6 +69,8 @@ export class DepositoInfluencerPage {
         )
 
         await this.tituloPix.click()
+        await this.page.waitForTimeout(5000)
+
         await expect(this.lblTituloescolhaValor).toBeVisible({ timeout: 10000 })
 
         await this.assertVisible(
