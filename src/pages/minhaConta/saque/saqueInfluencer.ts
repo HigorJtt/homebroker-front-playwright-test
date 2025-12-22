@@ -59,6 +59,7 @@ export class SaqueInfluencerPage {
 
     async validarSaqueInfluencer(creds: CredenciaisLogin): Promise<void> {
         await this.abrirSaquePix(creds)
+        await this.page.waitForTimeout(5000)
         await this.assertVisible(
             this.imgPix,
             this.lblTituloPix
@@ -101,6 +102,7 @@ export class SaqueInfluencerPage {
         await valorInput.fill('10000')
         await expect(this.btnCancelar).toBeVisible()
         await this.btnRevisarSaque.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             'Revise sua solicitação',

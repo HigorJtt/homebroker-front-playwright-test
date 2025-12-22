@@ -34,6 +34,7 @@ export class TermosCondicoesPage {
         await this.abrirTermosCondicoes(creds)
 
         await this.termosCondicoes.click()
+        await this.page.waitForTimeout(5000)
         await this.page.waitForURL('**/pt/terms-and-conditions', { timeout: 10000 })
         await this.assertVisible('Termos e Condições de Uso da Plataforma HomeBroker')
 

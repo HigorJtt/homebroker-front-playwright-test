@@ -63,6 +63,7 @@ export class DepositoCriptomoedasPage {
 
     async validarDeposito(creds: CredenciaisLogin): Promise<void> {
         await this.abrirDeposito(creds)
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /*--- Mapeamento da tela de "Selecione o tipo de depósito" ---*/
@@ -70,7 +71,7 @@ export class DepositoCriptomoedasPage {
             'Nossa plataforma oferece uma conta de trading além da conta de prática. Cada uma opera de forma independente, com saldos e métodos de depósito separados.',
             /*--- Mapeamento da tela de "Selecione o tipo de depósito - Pix" ---*/
             this.imgPix,
-            'Pix',
+            'PIX',
             'Valor mínimo: R$60.00',
             'Depósitos por pix são processados em poucos minutos',
             /*--- Mapeamento da tela de "Selecione o tipo de depósito - Criptomoeda" ---*/
@@ -83,6 +84,8 @@ export class DepositoCriptomoedasPage {
         )
 
         await this.lblTituloCriptomoedas.click()
+        await this.page.waitForTimeout(5000)
+
         await expect(this.lblTituloEscolhaValor).toBeVisible({ timeout: 10000 })
 
         await this.assertVisible(

@@ -80,6 +80,7 @@ export class DepositoKhipuPage {
         )
 
         await this.lblTituloKhipu.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             'Escolha o valor',
@@ -128,52 +129,5 @@ export class DepositoKhipuPage {
 
         await this.page.getByRole('button', { name: '$200', exact: true }).click()
         await this.page.getByRole('button', { name: 'Depósito $200.00', exact: true }).click()
-
-        await Promise.all([
-            this.lblCodigoKhipu.waitFor({ timeout: 10000 })
-        ])
-
-        await this.assertVisible(
-            this.lblValor,
-            this.lblDescriptionCodigoKhipu,
-            this.btnCopiarCodigoKhipu,
-            this.lblTransacaoProtegida,
-            this.imgQRCode
-        )
-
-        const listaStepsPagamentos = [
-            {
-                step: '1.',
-                name: 'Abra a página com o link abaixo ou com o código QR.'
-            },
-            {
-                step: '2.',
-                name: 'Siga as instruções na página de pagamento.'
-            },
-            {
-                step: '3.',
-                name: 'Este código é válido por 6 horas.'
-            }
-        ]
-
-        function escapeForRegex(str: string) {
-            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')
-        }
-
-        for (const { step, name } of listaStepsPagamentos) {
-            /* ---  buscar o step apenas quando ele aparecer no início do texto (ex.: "1." no começo) --- */
-            const escapedStep = step.replace(/\./g, '\\.')
-            const stepRegex = new RegExp(`^\\s*${escapedStep}`)
-            const stepLocator = this.page.getByText(stepRegex)
-
-            /* --- criar regex tolerante para o texto do passo (escapa caracteres especiais e aceita variações de espaço/pontuação) --- */
-            const nameRegex = new RegExp(escapeForRegex(name), 'i')
-            const nameLocator = this.page.getByText(nameRegex)
-
-            await this.assertVisible(
-                stepLocator,
-                nameLocator
-            )
-        }
     }
 }

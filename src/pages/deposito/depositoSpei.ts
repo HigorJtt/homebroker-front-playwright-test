@@ -89,6 +89,7 @@ export class DepositoSpeiPage {
         await expect(oxxo.getByText('Valor mínimo: MX$200.00')).toBeVisible()
 
         await this.lblTituloSpei.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /*--- Mapeamento da tela de "Escolha o valor" ---*/

@@ -53,6 +53,7 @@ export class SaquePsePage {
 
     async validarSaquePse(creds: CredenciaisLogin): Promise<void> {
         await this.abrirSaquePse(creds)
+        await this.page.waitForTimeout(5000)
         await this.assertVisible(
             this.imgCriptomoedas,
             this.lblTituloCriptomoedas,
@@ -92,6 +93,7 @@ export class SaquePsePage {
         await expect(this.btnCancelar).toBeVisible()
 
         await this.btnRevisarSaque.click()
+        await this.page.waitForTimeout(5000)
 
         await this.assertVisible(
             /* Mapeamento da modal de dados bancários */
